@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZenDesk MVP — Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">Z</div>
+        <div>
+          <h1>ZenDesk MVP</h1>
+          <p class="muted">
+            Dashboard za “imitaciju” wellness asistenta (vanilla JS)
+          </p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button
+          class="btn btn-ghost"
+          id="btnRequestNotifications"
+          type="button"
+        >
+          Omogući notifikacije
+        </button>
+        <button class="btn btn-ghost" id="btnReset" type="button">
+          Reset podešavanja
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Status row -->
+      <section class="grid grid-3">
+        <article class="card stat">
+          <h2>Radna sesija</h2>
+          <div class="stat-value" id="workTime">00:00:00</div>
+          <p class="muted">
+            Merenje je lokalno (u browseru). Pauza pauzira brojanje.
+          </p>
+          <div class="stat-actions">
+            <button class="btn" id="btnStartPause" type="button">Start</button>
+            <button class="btn btn-ghost" id="btnStop" type="button">
+              Stop
+            </button>
+          </div>
+        </article>
+
+        <article class="card stat">
+          <h2>Pauze danas</h2>
+          <div class="stat-value"><span id="breakCount">0</span></div>
+          <p class="muted">Broj puta kada si kliknuo “Pauza”.</p>
+          <div class="pill-row">
+            <span class="pill" id="pillMode">MODE: STOPPED</span>
+            <span class="pill" id="pillReminder">REMINDER: OFF</span>
+          </div>
+        </article>
+
+        <article class="card stat">
+          <h2>Okruženje</h2>
+          <div
+            class="env-preview"
+            id="envPreview"
+            aria-label="Prikaz okruženja"
+          >
+            <div class="env-lamp" id="envLamp" aria-hidden="true"></div>
+            <div class="env-temp" id="envTemp">22°C</div>
+          </div>
+          <p class="muted">
+            Ovo je vizuelna simulacija osvetljenja i temperature.
+          </p>
+        </article>
+      </section>
+
+      <!-- Controls -->
+      <section class="grid grid-2">
+        <article class="card">
+          <h2>Kontrole (IoT imitacija)</h2>
+
+          <div class="control">
+            <div class="control-head">
+              <label for="brightness">Osvetljenje</label>
+              <span class="value" id="brightnessValue">60%</span>
+            </div>
+            <input id="brightness" type="range" min="0" max="100" value="60" />
+            <p class="hint">Menja “lampu” i pozadinski ambijent.</p>
+          </div>
+
+          <div class="control">
+            <div class="control-head">
+              <label for="temp">Temperatura</label>
+              <span class="value" id="tempValue">22°C</span>
+            </div>
+            <input id="temp" type="range" min="16" max="30" value="22" />
+            <p class="hint">Menja prikaz temperature i “osjećaj” u UI.</p>
+          </div>
+
+          <div class="control row">
+            <div>
+              <label class="switch">
+                <input id="autoLight" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+              <span class="switch-label"
+                >Automatsko osvetljenje (po dobu dana)</span
+              >
+              <p class="hint">
+                Simulira “dinamičko osvetljenje” (jutro/dan/veče/noć).
+              </p>
+            </div>
+          </div>
+
+          <div class="control row">
+            <div>
+              <label class="switch">
+                <input id="airPurifier" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+              <span class="switch-label">Prečišćivač vazduha</span>
+              <p class="hint">
+                Uključivanje/isključivanje (vizuelni indikator).
+              </p>
+            </div>
+            <span class="badge" id="airBadge">OFF</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Saveti i podsetnici</h2>
+
+          <div class="advice">
+            <div class="advice-left">
+              <h3>Standardni saveti</h3>
+              <ul class="advice-list" id="adviceList">
+                <!-- popunjava JS -->
+              </ul>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <h3>Timer podsetnici</h3>
+          <p class="muted">
+            Uključi upozorenja i izaberi interval. Kada tajmer istekne, dobićeš
+            toast notifikaciju (i Web Notification ako je omogućeno).
+          </p>
+
+          <div class="reminders">
+            <div class="rem-row">
+              <label class="switch">
+                <input id="reminderEnabled" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+              <span class="switch-label">Uključi podsetnik</span>
+            </div>
+
+            <div class="rem-row">
+              <label for="reminderInterval">Interval (min)</label>
+              <select id="reminderInterval">
+                <option value="15">15</option>
+                <option value="30">30</option>
+                <option value="45">45</option>
+                <option value="60" selected>60</option>
+              </select>
+            </div>
+
+            <div class="rem-row">
+              <label for="reminderType">Tip saveta</label>
+              <select id="reminderType">
+                <option value="stretch" selected>Istezanje</option>
+                <option value="walk">Kratka šetnja</option>
+                <option value="water">Voda / hidratacija</option>
+                <option value="eyes">Odmor za oči</option>
+              </select>
+            </div>
+
+            <div class="rem-actions">
+              <button class="btn" id="btnStartReminder" type="button">
+                Pokreni tajmer
+              </button>
+              <button class="btn btn-ghost" id="btnStopReminder" type="button">
+                Zaustavi
+              </button>
+            </div>
+
+            <div class="pill-row">
+              <span class="pill" id="pillNext">NEXT: —</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div class="toasts" id="toasts" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
